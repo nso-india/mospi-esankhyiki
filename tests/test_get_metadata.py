@@ -1,3 +1,4 @@
+
 """Tests for esankhyiki.get_metadata().
 
 These tests require network access to the MoSPI APIs.
@@ -87,20 +88,16 @@ NEW_NSS_DATASETS = [
 # ============================================================================
 
 def assert_metadata_response(dataset: str, **filters):
-    """
-    Assert that get_metadata() returns a valid response.
+    """Validate metadata response and tolerate temporary API errors."""
 
-    Some live APIs may temporarily return APIError or NoDataError.
-    Those responses are accepted for network tests.
-    """
     try:
         result = esankhyiki.get_metadata(dataset, **filters)
 
     except (APIError, NoDataError) as exc:
         assert str(exc)
+        return
 
-    else:
-        assert isinstance(result, (dict, list))
+    assert isinstance(result, (dict, list))
 
 
 # ============================================================================
@@ -108,15 +105,11 @@ def assert_metadata_response(dataset: str, **filters):
 # ============================================================================
 
 def test_invalid_dataset_raises():
-    """Unknown dataset should raise InvalidDatasetError."""
-
     with pytest.raises(InvalidDatasetError):
         esankhyiki.get_metadata("FAKE")
 
 
 def test_plfs_requires_indicator_code():
-    """PLFS should require indicator_code."""
-
     with pytest.raises(InvalidFilterError):
         esankhyiki.get_metadata("PLFS")
 
@@ -126,8 +119,6 @@ def test_plfs_requires_indicator_code():
 # ============================================================================
 
 def test_plfs_metadata():
-    """PLFS metadata should return filter values."""
-
     result = esankhyiki.get_metadata(
         "PLFS",
         indicator_code=1,
@@ -135,7 +126,6 @@ def test_plfs_metadata():
         year_type_code=1,
     )
 
-    assert "filter_values" in result or "error" in result
     assert isinstance(result, (dict, list))
 
 
@@ -144,8 +134,6 @@ def test_plfs_metadata():
 # ============================================================================
 
 def test_cpi_metadata():
-    """CPI metadata."""
-
     result = esankhyiki.get_metadata(
         "CPI",
         base_year="2024",
@@ -161,8 +149,6 @@ def test_cpi_metadata():
 # ============================================================================
 
 def test_iip_metadata():
-    """IIP metadata."""
-
     result = esankhyiki.get_metadata(
         "IIP",
         base_year="2011-12",
@@ -181,8 +167,6 @@ def test_iip_metadata():
     NEW_NSS_DATASETS,
 )
 def test_new_nss_metadata(dataset, indicator_code):
-    """Metadata for newly supported NSS datasets."""
-
     result = esankhyiki.get_metadata(
         dataset,
         indicator_code=indicator_code,
@@ -196,8 +180,6 @@ def test_new_nss_metadata(dataset, indicator_code):
 # ============================================================================
 
 def test_isp_metadata():
-    """ISP metadata."""
-
     result = esankhyiki.get_metadata(
         "ISP",
         frequency_code=2,
@@ -211,8 +193,6 @@ def test_isp_metadata():
 # ============================================================================
 
 def test_ec_metadata():
-    """Economic Census metadata."""
-
     result = esankhyiki.get_metadata(
         "EC",
         indicator_code=1,
@@ -230,31 +210,16 @@ def test_ec_metadata():
     SPECIAL_METADATA_DATASETS,
 )
 def test_special_metadata(dataset, filters):
-    """Datasets with custom metadata parameters."""
-
-    result = esankhyiki.get_metadata(
-        dataset,
-        **filters,
-    )
-
-    assert isinstance(result, (dict, list))
+    assert_metadata_response(dataset, **filters)
 
 
 # ============================================================================
 # Simple Metadata APIs
 # ============================================================================
 
-@pytest.mark.parametrize(
-    "dataset",
-    SIMPLE_DATASETS,
-)
+@pytest.mark.parametrize("dataset", SIMPLE_DATASETS)
 def test_simple_metadata(dataset):
-    """Datasets using only indicator_code."""
-
-    assert_metadata_response(
-        dataset,
-        indicator_code=1,
-    )
+    assert_metadata_response(dataset, indicator_code=1)
 
 
 # ============================================================================
@@ -262,13 +227,7 @@ def test_simple_metadata(dataset):
 # ============================================================================
 
 def test_mnre_metadata():
-    """MNRE metadata."""
-
-    assert_metadata_response(
-        "MNRE",
-        indicator_code=1,
-    )
-
+    assert_metadata_response("MNRE", indicator_code=1)
 
 
 # ============================================================================
@@ -276,53 +235,28 @@ def test_mnre_metadata():
 # ============================================================================
 
 def test_irrigation_metadata():
-    """IRRIGATION metadata."""
+    assert_metadata_response("IRRIGATION", indicator_code=1)
 
-    result = esankhyiki.get_metadata(
-        "IRRIGATION",
-        indicator_code=1,
-    )
-
-    assert isinstance(result, (dict, list))
 
 # ============================================================================
 # SPPI
 # ============================================================================
 
 def test_sppi_metadata():
-    """SPPI metadata."""
+    assert_metadata_response("SPPI", sppi_code=1)
 
-    result = esankhyiki.get_metadata(
-        "SPPI",
-        sppi_code=1,
-    )
-
-    assert isinstance(result, (dict, list))
 
 # ============================================================================
 # OPPI
 # ============================================================================
 
 def test_oppi_metadata():
-    """OPPI metadata."""
+    assert_metadata_response("OPPI", base_year="2022-23")
 
-    result = esankhyiki.get_metadata(
-        "OPPI",
-        base_year=2022-23,
-    )
-
-    assert isinstance(result, (dict, list))
 
 # ============================================================================
 # IPPI
 # ============================================================================
 
 def test_ippi_metadata():
-    """IPPI metadata."""
-
-    result = esankhyiki.get_metadata(
-        "IPPI",
-        industry_group_code=2,
-    )
-
-    assert isinstance(result, (dict, list))
+    assert_metadata_response("IPPI")

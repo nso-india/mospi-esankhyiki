@@ -384,6 +384,11 @@ def get_metadata(
             result["api_params"] = get_swagger_param_definitions("NSS73")
             result = _check_empty_metadata(result, dataset, indicator_code=indicator_code)
 
+        elif dataset == "NSS74":
+            result = _client.get_nss74_filters(indicator_code=indicator_code)
+            result["api_params"] = get_swagger_param_definitions("NSS74")
+            result = _check_empty_metadata(result, dataset, indicator_code=indicator_code)
+
         elif dataset == "NSS75":
             result = _client.get_nss75_filters(indicator_code=indicator_code, survey_code=1)
             result["api_params"] = get_swagger_param_definitions("NSS75")
