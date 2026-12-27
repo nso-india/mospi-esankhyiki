@@ -8,6 +8,9 @@ esankhyiki -Python client for India's Ministry of Statistics (MoSPI) data portal
     4. esankhyiki.get_data(dataset, filters) -fetch statistical data
 """
 
+import json
+import warnings
+from decimal import Decimal, InvalidOperation
 from typing import Dict, Any
 
 from .client import MoSPI
@@ -527,12 +530,38 @@ def get_metadata(
 # Step 4: get_data
 # =========================================================================
 
+def _warn_ambiguous_wpi(rows):
+    """Check one response without guessing which row is a subtotal."""
+    seen = {}
+    for row in rows:
+        if not isinstance(row, dict) or row.get("index_value") is None:
+            continue
+        try:
+            value = Decimal(str(row["index_value"]))
+        except InvalidOperation:
+            continue
+        if not value.is_finite():
+            continue
+        dimensions = {k: v for k, v in row.items() if k != "index_value"}
+        key = json.dumps(dimensions, sort_keys=True)
+        if seen.setdefault(key, value) != value:
+            warnings.warn(
+                "Ambiguous WPI data: identical dimensions have different index_value "
+                "entries on this page. All rows are preserved. Check the source "
+                "classification before selecting or aggregating them.",
+                UserWarning, stacklevel=3,
+            )
+            return
+
+
 def get_data(dataset: str, filters: Dict[str, Any], format: str = "dict"):
     """
     Fetches statistical data from a MoSPI dataset.
 
     This is the final step. Use filter values from get_metadata().
     All filter parameters including limit and page go inside the filters dict.
+    WPI emits a UserWarning if a page contains conflicting numeric index
+    values for identical dimensions. All rows are returned unchanged.
 
     Step 4 of: list_datasets -> get_indicators -> get_metadata -> get_data
 
@@ -614,4 +643,7 @@ def get_data(dataset: str, filters: Dict[str, Any], format: str = "dict"):
         )
 
     result = _client.get_data(api_dataset, transformed_filters)
-    return format_response(result, format)
+    output = format_response(result, format)
+    if dataset == "WPI" and isinstance(result, dict) and isinstance(result.get("data"), list):
+        _warn_ambiguous_wpi(result["data"])
+    return output
