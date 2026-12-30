@@ -69,3 +69,21 @@ def test_no_data_raises_for_dataframe_format(monkeypatch):
             },
             format="df",
         )
+
+
+def test_default_client_uses_public_api():
+    assert esankhyiki._client.base_url == "https://api.mospi.gov.in"
+
+
+def test_get_data_prints_nothing(monkeypatch, capsys):
+    from unittest.mock import Mock
+
+    from esankhyiki.client import MoSPI
+
+    response = Mock(text='{"data": []}', status_code=200, headers={})
+    response.json.return_value = {"data": []}
+    client = MoSPI()
+    monkeypatch.setattr(client.session, "get", lambda *args, **kwargs: response)
+
+    assert client.get_data("PLFS", {"indicator_code": 1}) == {"data": []}
+    assert capsys.readouterr().out == ""
