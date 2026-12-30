@@ -40,7 +40,7 @@ class _LegacySSLAdapter(HTTPAdapter):
 class MoSPI:
     """Unified client for all MoSPI dataset APIs."""
 
-    def __init__(self, base_url: str = "http://10.24.89.9:5000"):
+    def __init__(self, base_url: str = "https://api.mospi.gov.in"):
         self.base_url = base_url
         self.session = requests.Session()
         self.session.headers.update({"User-Agent": "Mozilla/5.0"})
@@ -117,13 +117,6 @@ class MoSPI:
 
         try:
             response = self.session.get(full_url, params=params, timeout=30)
-            print("=" * 80)
-            print("URL:", response.url)
-            print("Status:", response.status_code)
-            print("Content-Type:", response.headers.get("Content-Type"))
-            print("Response:")
-            print(response.text)
-            print("=" * 80)
             response.raise_for_status()
 
             format_param = params.get("Format", "JSON") if params else "JSON"
