@@ -136,11 +136,10 @@ def test_plfs_metadata():
 def test_cpi_metadata():
     result = esankhyiki.get_metadata(
         "CPI",
-        base_year="2024",
+        base_year="2012",
         level="Group",
         series="Current",
     )
-
     assert isinstance(result, (dict, list))
 
 
