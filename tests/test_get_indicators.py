@@ -50,6 +50,16 @@ SIMPLE_DATASETS = [
     "SPPI",
     "OPPI",
     "IPPI",
+    "BMW",
+    "VAHAN",
+    "FSI",
+    "ROAD-ACCIDENT",
+    "ICI",
+    "MARIN",
+    "CHILDREN",
+    "PAN",
+    "IMT",
+    "LASI"
 ]
 
 STANDARD_DATASETS = [
@@ -136,6 +146,18 @@ def test_nas_indicators():
 
     assert_indicator_response("NAS")
 
+# ============================================================================
+# NHA
+# ============================================================================
+
+def test_nha_indicators():
+    """NHA should return indicators for geography_code 1 and 2, and reject missing values."""
+    for geo_code in (1, 2):
+        result = esankhyiki.get_indicators("NHA", geography_code=geo_code)
+        assert isinstance(result, (dict, list))
+
+    with pytest.raises(ValueError, match="geography_code"):
+        esankhyiki.get_indicators("NHA")
 
 # ============================================================================
 # CPI / IIP / EC

@@ -1,0 +1,528 @@
+openapi: 3.0.1
+
+info:
+  title: API for Road Accidents in India
+  description: |
+    Road Accidents in India module API. Paginated records endpoint that returns a JSON envelope with a boolean `statusCode` flag and a human-readable `msg`. This is an open API: the bearer token is optional (requests without a token are served as guest). Requests are rate-limited per IP.
+  version: 1.0.0
+
+servers:
+  - url: https://api.mospi.gov.in/
+    description: Production server
+
+tags:
+  - name: Road Accident
+    description: Road Accidents in India
+
+paths:
+  /api/road-accident/records:
+    get:
+      tags:
+        - Road Accident
+      summary: Get Road Accident Records
+      operationId: getRoadAccidentRecords
+      description: |
+        * Required: `indicator_code`
+        * Filters (optional): sub_indicator_code, year_code, state_ut_code, cities_code, nh_category_code,
+          road_user_category_code, impacting_vehicle_code, traffic_violation_code, accident_type_code,
+          collision_type_code, road_environment_code, road_feature_code, junction_type_code,
+          traffic_control_code, weather_condition_code, vehicle_age_code, load_condition_code,
+          gender_code, age_group_code, licence_status_code, victim_type_code, sector_code,
+          month_code, time_of_occurrence_code
+        * Filters accept a single code or comma-separated codes (e.g. `year_code=54,55`)
+        * A filter code must have data for the selected indicator, otherwise the API returns 400 (e.g. `Invalid year_code: 3`)
+      parameters:
+        - in: query
+          name: indicator_code
+          required: true
+          description: Enter The Indicator code (1 - 62)
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 62
+          example: 2
+        - in: query
+          name: sub_indicator_code
+          required: false
+          description: Enter The Sub Indicator code (1 - 78, 81 - 152). Codes 79 and 80 are not available. Comma-separated for multiple values
+          schema:
+            type: string
+        - in: query
+          name: year_code
+          required: false
+          description: "Enter The Year code (1 - 55). Valid codes: 1 = 1970, 11 = 1980, 21 = 1990, 26 - 55 = 1995 - 2024. Comma-separated for multiple values"
+          schema:
+            type: string
+        - in: query
+          name: state_ut_code
+          required: false
+          description: Enter The State/UT code (1 - 37). Comma-separated for multiple values
+          schema:
+            type: string
+        - in: query
+          name: cities_code
+          required: false
+          description: Enter The City code (1 - 51). Comma-separated for multiple values
+          schema:
+            type: string
+        - in: query
+          name: nh_category_code
+          required: false
+          description: Enter The National Highway Category code (1 - 4). Comma-separated for multiple values
+          schema:
+            type: string
+        - in: query
+          name: road_user_category_code
+          required: false
+          description: Enter The Road User Category code (1 - 10). Comma-separated for multiple values
+          schema:
+            type: string
+        - in: query
+          name: impacting_vehicle_code
+          required: false
+          description: Enter The Impacting Vehicle code (1 - 10). Comma-separated for multiple values
+          schema:
+            type: string
+        - in: query
+          name: traffic_violation_code
+          required: false
+          description: Enter The Traffic Violation code (1 - 7). Comma-separated for multiple values
+          schema:
+            type: string
+        - in: query
+          name: accident_type_code
+          required: false
+          description: Enter The Accident Type code (1 - 5). Comma-separated for multiple values
+          schema:
+            type: string
+        - in: query
+          name: collision_type_code
+          required: false
+          description: Enter The Collision Type code (1 - 9). Comma-separated for multiple values
+          schema:
+            type: string
+        - in: query
+          name: road_environment_code
+          required: false
+          description: Enter The Road Environment code (1 - 5). Comma-separated for multiple values
+          schema:
+            type: string
+        - in: query
+          name: road_feature_code
+          required: false
+          description: Enter The Road Feature code (1 - 8). Comma-separated for multiple values
+          schema:
+            type: string
+        - in: query
+          name: junction_type_code
+          required: false
+          description: Enter The Junction Type code (1 - 5). Comma-separated for multiple values
+          schema:
+            type: string
+        - in: query
+          name: traffic_control_code
+          required: false
+          description: Enter The Traffic Control code (1 - 5). Comma-separated for multiple values
+          schema:
+            type: string
+        - in: query
+          name: weather_condition_code
+          required: false
+          description: Enter The Weather Condition code (1 - 5). Comma-separated for multiple values
+          schema:
+            type: string
+        - in: query
+          name: vehicle_age_code
+          required: false
+          description: Enter The Vehicle Age code (1 - 5). Comma-separated for multiple values
+          schema:
+            type: string
+        - in: query
+          name: load_condition_code
+          required: false
+          description: Enter The Load Condition code (1 - 5). Comma-separated for multiple values
+          schema:
+            type: string
+        - in: query
+          name: gender_code
+          required: false
+          description: Enter The Gender code (1 - 3). Comma-separated for multiple values
+          schema:
+            type: string
+        - in: query
+          name: age_group_code
+          required: false
+          description: Enter The Age Group code (1 - 8). Comma-separated for multiple values
+          schema:
+            type: string
+        - in: query
+          name: licence_status_code
+          required: false
+          description: Enter The Licence Status code (1 - 5). Comma-separated for multiple values
+          schema:
+            type: string
+        - in: query
+          name: victim_type_code
+          required: false
+          description: Enter The Victim Type code (1 - 2). Comma-separated for multiple values
+          schema:
+            type: string
+        - in: query
+          name: sector_code
+          required: false
+          description: Enter The Sector code (1 - 3). Comma-separated for multiple values
+          schema:
+            type: string
+        - in: query
+          name: month_code
+          required: false
+          description: Enter The Month code (1 - 13). 1 - 12 = January - December, 13 = Total. Comma-separated for multiple values
+          schema:
+            type: string
+        - in: query
+          name: time_of_occurrence_code
+          required: false
+          description: Enter The Time of Occurrence code (1 - 10). Comma-separated for multiple values
+          schema:
+            type: string
+        - in: query
+          name: limit
+          required: false
+          description: Records per page (20 - 100). Defaults to 20. Below 20 or above 100 returns 400 (above 200 is rejected by the global limit check). Ignored when viz_req=true
+          schema:
+            type: integer
+            minimum: 20
+            maximum: 100
+            default: 20
+        - in: query
+          name: page
+          required: false
+          description: Page number (1-based). Defaults to 1; an invalid value falls back to 1, a value above 999999999 returns 400 Invalid page. Ignored when viz_req=true
+          schema:
+            type: integer
+            minimum: 1
+            default: 1
+        - in: query
+          name: viz_req
+          required: false
+          description: Set to `true` to get the full filtered dataset in one response (no pagination, capped at 50,000 rows), for chart rendering
+          schema:
+            type: boolean
+            default: false
+      responses:
+        "200":
+          description: Road accident records returned successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  requestId:
+                    type: string
+                  data:
+                    type: array
+                    items:
+                      $ref: "#/components/schemas/RoadAccidentRecord"
+                  meta_data:
+                    $ref: "#/components/schemas/MetaData"
+                  msg:
+                    type: string
+                    example: Data fetched successfully
+                  statusCode:
+                    type: boolean
+                    example: true
+              examples:
+                dataFound:
+                  summary: Records found
+                  value:
+                    requestId: "272b755ecf27953fdeece6deafafb7b4058c48d2d576553e"
+                    data:
+                      - year: "2021"
+                        indicator: Number of Road Accidents
+                        state: Andhra Pradesh
+                        sub_indicator: Total Number of Road Accidents
+                        value: "21556"
+                        unit: Number
+                      - year: "2021"
+                        indicator: Number of Road Accidents
+                        state: Andhra Pradesh
+                        sub_indicator: Share (%) of States / UTs in Total Number of Road Accidents
+                        value: "5.2"
+                        unit: Percentage
+                    meta_data:
+                      page: 1
+                      totalRecords: 517
+                      totalPages: 26
+                      recordPerPage: 20
+                    msg: Data fetched successfully
+                    statusCode: true
+                noData:
+                  summary: Valid filters but no matching rows
+                  value:
+                    requestId: "272b755ecf27953fdeece6deafafb7b4058c48d2d576553e"
+                    data: []
+                    msg: No Data Found
+                    statusCode: true
+        "400":
+          description: Invalid query parameters
+          content:
+            application/json:
+              schema:
+                oneOf:
+                  - $ref: "#/components/schemas/ErrorResponse"
+                  - $ref: "#/components/schemas/LimitErrorResponse"
+              examples:
+                missingIndicator:
+                  value:
+                    requestId: "799baea38e5e787da03883595bf1267340cdba9e42fb9db8"
+                    error: "Missing required parameter: indicator_code"
+                    statusCode: false
+                invalidIndicator:
+                  value:
+                    requestId: "799baea38e5e787da03883595bf1267340cdba9e42fb9db8"
+                    error: Invalid indicator_code
+                    statusCode: false
+                invalidFilter:
+                  value:
+                    requestId: "799baea38e5e787da03883595bf1267340cdba9e42fb9db8"
+                    error: "Invalid year_code: 1"
+                    statusCode: false
+                invalidPage:
+                  value:
+                    requestId: "799baea38e5e787da03883595bf1267340cdba9e42fb9db8"
+                    error: Invalid page
+                    statusCode: false
+                minLimit:
+                  value:
+                    requestId: "799baea38e5e787da03883595bf1267340cdba9e42fb9db8"
+                    error: Minimum limit is 20
+                    statusCode: false
+                maxLimit:
+                  value:
+                    requestId: "799baea38e5e787da03883595bf1267340cdba9e42fb9db8"
+                    error: Maximum limit is 100
+                    statusCode: false
+                limitAbove200:
+                  summary: limit > 200 (global middleware, different body shape)
+                  value:
+                    success: false
+                    message: Limit cannot be greater than 200
+        "401":
+          description: |
+            A token was sent but is invalid, expired, revoked or belongs to an inactive user. Omit the Authorization header to call the API as guest.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UnauthorizedResponse"
+              examples:
+                invalidToken:
+                  value:
+                    requestId: b9c9ead062d6969d8bd4ce4f4dd72f0e03bf407b1a88f249
+                    msg: Invalid token
+                    statusCode: false
+                expiredToken:
+                  value:
+                    requestId: b9c9ead062d6969d8bd4ce4f4dd72f0e03bf407b1a88f249
+                    msg: Token expired. Please login again.
+                    statusCode: false
+                revokedToken:
+                  value:
+                    requestId: b9c9ead062d6969d8bd4ce4f4dd72f0e03bf407b1a88f249
+                    msg: Token revoked. Please login again.
+                    statusCode: false
+        "429":
+          description: Too many requests from the same IP (rate limit). Retry after `retryAfter` seconds.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/RateLimitResponse"
+              example:
+                msg: Too many requests. Please try again after 1 minute.
+                statusCode: false
+                retryAfter: 60
+        "500":
+          description: Internal server error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+              example:
+                requestId: "799baea38e5e787da03883595bf1267340cdba9e42fb9db8"
+                error: Internal server error
+                statusCode: false
+      security:
+        - {}
+        - bearerAuth: []
+
+components:
+  securitySchemes:
+    bearerAuth:
+      type: apiKey
+      in: header
+      name: Authorization
+      description: Optional bearer token. Requests without a token are served as guest.
+
+  schemas:
+    MetaData:
+      type: object
+      description: |
+        Pagination details. With `viz_req=true` the full set is returned in one page, so `page` and `totalPages` are 1 and `recordPerPage` equals the number of rows returned.
+      properties:
+        page:
+          type: integer
+          example: 1
+        totalRecords:
+          type: integer
+          example: 120
+        totalPages:
+          type: integer
+          example: 6
+        recordPerPage:
+          type: integer
+          example: 20
+
+    RoadAccidentRecord:
+      type: object
+      description: |
+        A data row. Dimension columns vary by indicator; a column is present only when it has a value somewhere in the filtered result. The column set is the same on every page of a request.
+      properties:
+        year:
+          type: string
+          example: "2024"
+        indicator_code:
+          type: integer
+          description: Returned only when `viz_req=true`
+          example: 2
+        indicator:
+          type: string
+          example: Indicators of Road Accidents
+        state:
+          type: string
+          example: Andhra Pradesh
+        cities:
+          type: string
+          example: Agra
+        sub_indicator:
+          type: string
+          example: Total Number of Road Accidents (in numbers)
+        sector:
+          type: string
+          example: Urban
+        nh_category:
+          type: string
+          example: National Highways under NHAI
+        road_user_category:
+          type: string
+          example: Pedestrians
+        impacting_vehicle:
+          type: string
+          example: Bicycles
+        traffic_violation:
+          type: string
+          example: Over-Speeding
+        accident_type:
+          type: string
+          example: Fatal Accidents
+        collision_type:
+          type: string
+          example: Hit & Run
+        road_environment:
+          type: string
+          example: Residential Area
+        road_feature:
+          type: string
+          example: Straight Road
+        junction_type:
+          type: string
+          example: T-Junction
+        traffic_control:
+          type: string
+          example: Traffic Light Signal
+        weather_condition:
+          type: string
+          example: Sunny/Clear
+        vehicle_age:
+          type: string
+          example: Less than 5 Years
+        load_condition:
+          type: string
+          example: Normally Loaded
+        gender:
+          type: string
+          example: Male
+        age_group:
+          type: string
+          example: Less than 18 Years
+        licence_status:
+          type: string
+          example: Valid Permanent License
+        victim_type:
+          type: string
+          example: Driver
+        month:
+          type: string
+          example: January
+        time_of_occurrence:
+          type: string
+          example: "06-900hrs (Day)"
+        value:
+          type: string
+          nullable: true
+          example: "487707"
+          description: Numeric value returned as a string
+        unit:
+          type: string
+          nullable: true
+          example: Number
+      additionalProperties: true
+
+    ErrorResponse:
+      type: object
+      properties:
+        requestId:
+          type: string
+          example: aefd206b718022245b51e8ef6ccf960f3b51bc59ff1d1527
+        error:
+          type: string
+          example: "Missing required parameter: indicator_code"
+        statusCode:
+          type: boolean
+          example: false
+
+    LimitErrorResponse:
+      type: object
+      description: Returned by the global limit check when `limit` is greater than 200
+      properties:
+        success:
+          type: boolean
+          example: false
+        message:
+          type: string
+          example: Limit cannot be greater than 200
+
+    RateLimitResponse:
+      type: object
+      properties:
+        msg:
+          type: string
+          example: Too many requests. Please try again after 1 minute.
+        statusCode:
+          type: boolean
+          example: false
+        retryAfter:
+          type: integer
+          description: Seconds to wait before retrying
+          example: 60
+
+    UnauthorizedResponse:
+      type: object
+      properties:
+        requestId:
+          type: string
+          example: aefd206b718022245b51e8ef6ccf960f3b51bc59ff1d1527
+        msg:
+          type: string
+          example: Invalid token
+        statusCode:
+          type: boolean
+          example: false

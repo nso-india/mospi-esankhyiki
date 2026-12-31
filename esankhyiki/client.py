@@ -40,7 +40,7 @@ class _LegacySSLAdapter(HTTPAdapter):
 class MoSPI:
     """Unified client for all MoSPI dataset APIs."""
 
-    def __init__(self, base_url: str = "http://10.24.89.9:5000"):
+    def __init__(self, base_url: str = "https://api.mospi.gov.in"):
         self.base_url = base_url
         self.session = requests.Session()
         self.session.headers.update({"User-Agent": "Mozilla/5.0"})
@@ -99,6 +99,18 @@ class MoSPI:
             "SPPI": "/api/sppi/get-records",
             "OPPI": "/api/oppi/getOppiRecords",
             "IPPI": "/api/ippi/getIPPIRecords",
+
+            "BMW": "/api/bmw/getRecords",
+            "VAHAN": "/api/vahan/getVahanRecords",
+            "FSI": "/api/fsi/getRecords",
+            "ROAD-ACCIDENT": "/api/road-accident/records",
+            "ICI": "/api/ici/getICIRecords",
+            "MARIN": "/api/marine/getMarineRecords",
+            "CHILDREN": "/api/children/records",
+            "PAN": "/api/pan/getPanRecords",
+            "IMT": "/api/pc/getPCRecords",
+            "LASI": "/api/lasi/getLasiRecords",
+            "NHA": "/api/nha/getNhaRecords"
         }
 
     def get_data(self, dataset_name: str, params: Optional[Dict] = None) -> Dict[str, Any]:
@@ -1152,10 +1164,6 @@ class MoSPI:
                 "statusCode": False
             }
 
-
-
-
-
     # =========================================================================
     # IPPI
     # =========================================================================
@@ -1186,6 +1194,358 @@ class MoSPI:
                 "error": str(e),
                 "statusCode": False
             }
+
+
+
+
+    # =========================================================================
+    # BMW
+    # =========================================================================
+
+    def get_bmw_indicators(self) -> Dict[str, Any]:
+        try:
+            response = self.session.get(
+                f"{self.base_url}/api/bmw/getIndicatorList", timeout=30,
+            )
+            response.raise_for_status()
+            return response.json()
+        except requests.RequestException as e:
+            return {"error": str(e), "statusCode": False}
+
+    def get_bmw_filters(self, indicator_code: int) -> Dict[str, Any]:
+        params = {"indicator_code": indicator_code}
+        try:
+            response = self.session.get(
+                f"{self.base_url}/api/bmw/getFilterByIndicatorId",
+                params=params,
+                timeout=30,
+            )
+            response.raise_for_status()
+            return response.json()
+        except requests.RequestException as e:
+            return {"error": str(e), "statusCode": False}
+
+    # =========================================================================
+    # VAHAN
+    # =========================================================================
+
+    def get_vahan_indicators(self) -> Dict[str, Any]:
+        try:
+            response = self.session.get(
+                f"{self.base_url}/api/vahan/getVAHANIndicators", timeout=30,
+            )
+            response.raise_for_status()
+            return response.json()
+        except requests.RequestException as e:
+            return {"error": str(e), "statusCode": False}
+
+    def get_vahan_filters(self, state_code: int) -> Dict[str, Any]:
+        params = {"state_code": state_code}
+        try:
+            response = self.session.get(
+                f"{self.base_url}/api/vahan/getVahanFilter",
+                params=params,
+                timeout=30,
+            )
+            response.raise_for_status()
+            return response.json()
+        except requests.RequestException as e:
+            return {"error": str(e), "statusCode": False}
+
+    # =========================================================================
+    # FSI
+    # =========================================================================
+
+    def get_fsi_indicators(self) -> Dict[str, Any]:
+        try:
+            response = self.session.get(
+                f"{self.base_url}/api/fsi/getIndicatorList", timeout=30,
+            )
+            response.raise_for_status()
+            return response.json()
+        except requests.RequestException as e:
+            return {"error": str(e), "statusCode": False}
+
+    def get_fsi_filters(self, indicator_code: int) -> Dict[str, Any]:
+        params = {"indicator_code": indicator_code}
+        try:
+            response = self.session.get(
+                f"{self.base_url}/api/fsi/getFilterByIndicatorId",
+                params=params,
+                timeout=30,
+            )
+            response.raise_for_status()
+            return response.json()
+        except requests.RequestException as e:
+            return {"error": str(e), "statusCode": False}
+
+    # =========================================================================
+    # ROAD-ACCIDENT
+    # =========================================================================
+
+    def get_road_accident_indicators(self) -> Dict[str, Any]:
+        try:
+            response = self.session.get(
+                f"{self.base_url}/api/road-accident/indicator-list",
+                timeout=30,
+            )
+            response.raise_for_status()
+            return response.json()
+        except requests.RequestException as e:
+            return {"error": str(e), "statusCode": False}
+
+    def get_road_accident_filters(self, indicator_code: int) -> Dict[str, Any]:
+        params = {"indicator_code": indicator_code}
+        try:
+            response = self.session.get(
+                f"{self.base_url}/api/road-accident/filters",
+                params=params,
+                timeout=30,
+            )
+            response.raise_for_status()
+            return response.json()
+        except requests.RequestException as e:
+            return {"error": str(e), "statusCode": False}
+
+    # =========================================================================
+    # ICI
+    # =========================================================================
+
+    def get_ici_indicators(self) -> Dict[str, Any]:
+        try:
+            response = self.session.get(
+                f"{self.base_url}/api/ici/getICIIndicators", timeout=30,
+            )
+            response.raise_for_status()
+            return response.json()
+        except requests.RequestException as e:
+            return {"error": str(e), "statusCode": False}
+
+    def get_ici_filters(self, industry_code: int) -> Dict[str, Any]:
+        params = {"industry_code": industry_code}
+        try:
+            response = self.session.get(
+                f"{self.base_url}/api/ici/getICIFilter",
+                params=params,
+                timeout=30,
+            )
+            response.raise_for_status()
+            return response.json()
+        except requests.RequestException as e:
+            return {"error": str(e), "statusCode": False}
+
+    # =========================================================================
+    # MARIN
+    # =========================================================================
+
+    def get_marine_indicators(self) -> Dict[str, Any]:
+        try:
+            response = self.session.get(
+                f"{self.base_url}/api/marine/getIndicatorList",
+                timeout=30,
+            )
+            response.raise_for_status()
+            return response.json()
+        except requests.RequestException as e:
+            return {"error": str(e), "statusCode": False}
+
+    def get_marine_filters(self, indicator_code: int) -> Dict[str, Any]:
+        params = {"indicator_code": indicator_code}
+        try:
+            response = self.session.get(
+                f"{self.base_url}/api/marine/getFilterByIndicatorId",
+                params=params,
+                timeout=30,
+            )
+            response.raise_for_status()
+            return response.json()
+        except requests.RequestException as e:
+            return {"error": str(e), "statusCode": False}
+
+    # =========================================================================
+    # CHILDREN-IN-INDIA
+    # =========================================================================
+
+    def get_children_indicators(self) -> Dict[str, Any]:
+        try:
+            response = self.session.get(
+                f"{self.base_url}/api/children/indicator-list",
+                timeout=30,
+            )
+            response.raise_for_status()
+            return response.json()
+        except requests.RequestException as e:
+            return {"error": str(e), "statusCode": False}
+
+    def get_children_filters(self, indicator_code: int) -> Dict[str, Any]:
+        params = {"indicator_code": indicator_code}
+        try:
+            response = self.session.get(
+                f"{self.base_url}/api/children/filters",
+                params=params,
+                timeout=30,
+            )
+            response.raise_for_status()
+            return response.json()
+        except requests.RequestException as e:
+            return {"error": str(e), "statusCode": False}
+
+    # =========================================================================
+    # PAN
+    # =========================================================================
+
+    def get_pan_indicators(self) -> Dict[str, Any]:
+        try:
+            response = self.session.get(
+                f"{self.base_url}/api/pan/getIndicatorList", timeout=30,
+            )
+            response.raise_for_status()
+            return response.json()
+        except requests.RequestException as e:
+            return {"error": str(e), "statusCode": False}
+
+    def get_pan_filters(self, indicator_code: int) -> Dict[str, Any]:
+        params = {"indicator_code": indicator_code}
+        try:
+            response = self.session.get(
+                f"{self.base_url}/api/pan/getPanFilterByIndicatorId",
+                params=params,
+                timeout=30,
+            )
+            response.raise_for_status()
+            return response.json()
+        except requests.RequestException as e:
+            return {"error": str(e), "statusCode": False}
+
+    # =========================================================================
+    # IMT
+    # =========================================================================
+
+    def get_imt_indicators(self) -> Dict[str, Any]:
+        try:
+            response = self.session.get(
+                f"{self.base_url}/api/pc/getPCIndicators", timeout=30,
+            )
+            response.raise_for_status()
+            return response.json()
+        except requests.RequestException as e:
+            return {"error": str(e), "statusCode": False}
+
+    def get_imt_filters(self, principal_commodity_code: int) -> Dict[str, Any]:
+            params = {"principal_commodity_code": principal_commodity_code}
+            try:
+                response = self.session.get(
+                    f"{self.base_url}/api/pc/getPCFilter",
+                    params=params,
+                    timeout=30,
+                )
+                response.raise_for_status()
+                payload = response.json()
+
+                # Unwrap IMT's single-element list: {"data": [{...}]} -> {"data": {...}}
+                data = payload.get("data")
+                if isinstance(data, list) and len(data) > 0 and isinstance(data[0], dict):
+                    payload["data"] = data[0]  # NEW: normalize to dict like other datasets
+
+                return payload
+            except requests.RequestException as e:
+                return {"error": str(e), "statusCode": False}
+
+    # =========================================================================
+    # LASI
+    # =========================================================================
+
+    def get_lasi_indicators(self) -> Dict[str, Any]:
+        try:
+            response = self.session.get(
+                f"{self.base_url}/api/lasi/getIndicatorList", timeout=30,
+            )
+            response.raise_for_status()
+            return response.json()
+        except requests.RequestException as e:
+            return {"error": str(e), "statusCode": False}
+
+    def get_lasi_filters(self, indicator_code: int) -> Dict[str, Any]:
+        params = {"indicator_code": indicator_code}
+        try:
+            response = self.session.get(
+                f"{self.base_url}/api/lasi/getLasiFilterByIndicatorId",
+                params=params,
+                timeout=30,
+            )
+            response.raise_for_status()
+            return response.json()
+        except requests.RequestException as e:
+            return {"error": str(e), "statusCode": False}
+
+    # # =========================================================================
+    # # NHA
+    # # =========================================================================
+
+    # def get_nha_indicators(self) -> Dict[str, Any]:
+    #     try:
+    #         response = self.session.get(
+    #             f"{self.base_url}/api/nha/getIndicatorList", timeout=30,
+    #         )
+    #         response.raise_for_status()
+    #         return response.json()
+    #     except requests.RequestException as e:
+    #         return {"error": str(e), "statusCode": False}
+
+    # def get_nha_filters(self, indicator_code: int) -> Dict[str, Any]:
+    #     params = {"indicator_code": indicator_code}
+    #     try:
+    #         response = self.session.get(
+    #             f"{self.base_url}/api/nha/getNhaFilterByIndicatorId",
+    #             params=params,
+    #             timeout=30,
+    #         )
+    #         response.raise_for_status()
+    #         return response.json()
+    #     except requests.RequestException as e:
+    #         return {"error": str(e), "statusCode": False}
+
+
+
+    # =========================================================================
+    # NHA
+    # =========================================================================
+
+    def get_nha_indicators(self, geography_code: int) -> Dict[str, Any]:
+            if geography_code not in (1, 2):
+                return {
+                    "error": f"Invalid geography_code={geography_code}. Expected 1 or 2.",
+                    "statusCode": False,
+                }
+            try:
+                params = {"geography_code": geography_code}
+                response = self.session.get(
+                    f"{self.base_url}/api/nha/getIndicatorList",
+                    params=params,
+                    timeout=30,
+                )
+                response.raise_for_status()
+                return response.json()
+            except requests.RequestException as e:
+                return {"error": str(e), "statusCode": False}
+
+    def get_nha_filters(self, indicator_code: Optional[int] = None) -> Dict[str, Any]:
+        if indicator_code is None:
+            return {
+                "error": "indicator_code is required for NHA filters.",
+                "statusCode": False,
+            }
+        params = {"indicator_code": indicator_code}
+        try:
+            response = self.session.get(
+                f"{self.base_url}/api/nha/getNhaFilterByIndicatorId",
+                params=params,
+                timeout=30,
+            )
+            response.raise_for_status()
+            return response.json()
+        except requests.RequestException as e:
+            return {"error": str(e), "statusCode": False}
 
     # def get_ippi_filters(self, industry_group_code: int = None) -> Dict[str, Any]:
     #     params = {"industry_group_code": industry_group_code}

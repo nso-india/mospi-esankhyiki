@@ -1,0 +1,288 @@
+openapi: 3.0.1
+
+info:
+  title: API for Biomedical Waste (BMW) in India
+  description: |
+    Biomedical Waste (BMW) module API. Paginated records endpoint that returns a JSON envelope with a boolean `statusCode` flag and a human-readable `msg`. Requests must carry a bearer token in the `Authorization` header. Requests are rate-limited per IP.
+  version: 1.0.0
+
+servers:
+  - url: https://api.mospi.gov.in/
+    description: Production server
+
+tags:
+  - name: Biomedical Waste
+    description: Year-wise Biomedical Waste (BMW)
+
+paths:
+  /api/bmw/getRecords:
+    get:
+      tags:
+        - Biomedical Waste
+      summary: Get Biomedical Waste Records
+      operationId: getBMWRecords
+      description: |
+        * Required: `indicator_code`
+        * Filters (optional): year, state_code
+        * Filters accept a single value or comma-separated values (e.g. `year=2021,2022`)
+        * Refer to the MetaData sheet for valid State codes
+        * Set `Format=xlsx` to download the result as an Excel file
+      parameters:
+        - in: query
+          name: indicator_code
+          required: true
+          description: Enter The Indicator code (1, 2)
+          schema:
+            type: integer
+            enum: [1, 2]
+          example: 1
+        - in: query
+          name: year_code
+          required: false
+          description: Enter The Year (format YYYY, valid range 2016 - 2024). Comma-separated for multiple values
+          schema:
+            type: string
+          example: "2021,2022"
+        - in: query
+          name: state_code
+          required: false
+          description: Enter The State code (refer to the MetaData sheet). Comma-separated for multiple values
+          schema:
+            type: string
+        - in: query
+          name: limit
+          required: false
+          description: Records per page. Defaults to 10
+          schema:
+            type: integer
+            minimum: 1
+            default: 10
+        - in: query
+          name: page
+          required: false
+          description: Page number (1-based). Defaults to 1
+          schema:
+            type: integer
+            minimum: 1
+            default: 1
+        - in: query
+          name: Format
+          required: false
+          description: Set to `xlsx` to download the result as an Excel file. Omit for JSON
+          schema:
+            type: string
+            enum: [xlsx]
+      responses:
+        "200":
+          description: Biomedical waste records returned successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  requestId:
+                    type: string
+                  data:
+                    type: array
+                    items:
+                      $ref: "#/components/schemas/BMWRecord"
+                  meta_data:
+                    $ref: "#/components/schemas/MetaData"
+                  msg:
+                    type: string
+                    example: Data fetched successfully
+                  statusCode:
+                    type: boolean
+                    example: true
+              examples:
+                dataFound:
+                  summary: Records found
+                  value:
+                    requestId: "272b755ecf27953fdeece6deafafb7b4058c48d2d576553e"
+                    data:
+                      - year: "2021"
+                        indicator: Biomedical Waste Generated
+                        state: Maharashtra
+                        value: "98765"
+                        unit: Kg/day
+                    meta_data:
+                      page: 1
+                      totalRecords: 120
+                      totalPages: 12
+                      recordPerPage: 10
+                    msg: Data fetched successfully
+                    statusCode: true
+                noData:
+                  summary: Valid filters but no matching rows
+                  value:
+                    requestId: "272b755ecf27953fdeece6deafafb7b4058c48d2d576553e"
+                    data: []
+                    msg: No Data Found
+                    statusCode: true
+            application/vnd.openxmlformats-officedocument.spreadsheetml.sheet:
+              schema:
+                type: string
+                format: binary
+        "400":
+          description: Invalid query parameters
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+              examples:
+                missingIndicator:
+                  value:
+                    requestId: "817166b4b75d7e74de59929e5719b695873eeb3a83c320be"
+                    error: "Missing required parameter: indicator_code"
+                    statusCode: false
+                invalidIndicator:
+                  value:
+                    requestId: "817166b4b75d7e74de59929e5719b695873eeb3a83c320be"
+                    error: Invalid indicator_code
+                    statusCode: false
+                invalidFilter:
+                  value:
+                    requestId: "817166b4b75d7e74de59929e5719b695873eeb3a83c320be"
+                    error: "Invalid year: 2010"
+                    statusCode: false
+        "401":
+          description: Token is missing, invalid, expired or revoked
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UnauthorizedResponse"
+              examples:
+                invalidToken:
+                  value:
+                    requestId: 817166b4b75d7e74de59929e5719b695873eeb3a83c320be
+                    msg: Invalid token
+                    statusCode: false
+                expiredToken:
+                  value:
+                    requestId: 817166b4b75d7e74de59929e5719b695873eeb3a83c320be
+                    msg: Token expired. Please login again.
+                    statusCode: false
+        "409":
+          description: Requested item wasn't found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+              example:
+                requestId: "817166b4b75d7e74de59929e5719b695873eeb3a83c320be"
+                error: Requested item wasn't found!
+                statusCode: false
+        "429":
+          description: Too many requests from the same IP (rate limit). Retry after `retryAfter` seconds.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/RateLimitResponse"
+              example:
+                msg: Too many requests. Please try again after 1 minute.
+                statusCode: false
+                retryAfter: 60
+        "500":
+          description: Internal server error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+              example:
+                requestId: "817166b4b75d7e74de59929e5719b695873eeb3a83c320be"
+                error: Internal server error
+                statusCode: false
+      security:
+        - bearerAuth: []
+
+components:
+  securitySchemes:
+    bearerAuth:
+      type: apiKey
+      in: header
+      name: Authorization
+      description: Bearer token to access these API endpoints
+
+  schemas:
+    MetaData:
+      type: object
+      description: Pagination details.
+      properties:
+        page:
+          type: integer
+          example: 1
+        totalRecords:
+          type: integer
+          example: 120
+        totalPages:
+          type: integer
+          example: 12
+        recordPerPage:
+          type: integer
+          example: 10
+
+    BMWRecord:
+      type: object
+      description: |
+        A data row. Dimension columns vary by indicator; a column is present only when it has a value somewhere in the filtered result.
+      properties:
+        year:
+          type: string
+          example: "2021"
+        indicator:
+          type: string
+          example: Biomedical Waste Generated
+        state:
+          type: string
+          example: Maharashtra
+        value:
+          type: string
+          nullable: true
+          example: "98765"
+          description: Numeric value returned as a string
+        unit:
+          type: string
+          nullable: true
+          example: Kg/day
+      additionalProperties: true
+
+    ErrorResponse:
+      type: object
+      properties:
+        requestId:
+          type: string
+          example: aefd206b718022245b51e8ef6ccf960f3b51bc59ff1d1527
+        error:
+          type: string
+          example: "Missing required parameter: indicator_code"
+        statusCode:
+          type: boolean
+          example: false
+
+    RateLimitResponse:
+      type: object
+      properties:
+        msg:
+          type: string
+          example: Too many requests. Please try again after 1 minute.
+        statusCode:
+          type: boolean
+          example: false
+        retryAfter:
+          type: integer
+          description: Seconds to wait before retrying
+          example: 60
+
+    UnauthorizedResponse:
+      type: object
+      properties:
+        requestId:
+          type: string
+          example: aefd206b718022245b51e8ef6ccf960f3b51bc59ff1d1527
+        msg:
+          type: string
+          example: Invalid token
+        statusCode:
+          type: boolean
+          example: false
+

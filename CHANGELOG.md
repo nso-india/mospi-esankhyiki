@@ -5,6 +5,27 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.2.3] - 2027-01-04
+
+### Added
+
+- Added support for 11 new MoSPI datasets:
+  - BMW – Bio-Medical Waste
+  - VAHAN – Vehicle Registration Statistics
+  - FSI – Forest Survey of India
+  - ROAD-ACCIDENT – Road Accidents in India
+  - ICI – Index of Core Industries
+  - MARIN – Marine Products Exports
+  - CHILDREN – Children in India
+  - PAN – Protected Area Network of India
+  - IMT – India’s Merchandise Trade (Export and Import) Statistics
+  - LASI – Longitudinal Ageing Study in India
+  - NHA – National Health Accounts
+- Added indicator, metadata, and data retrieval support for all newly introduced datasets.
+- Added filter dispatch and test coverage for the new datasets.
+- Total supported datasets: 51.
+
+
 
 ## [0.2.2] - 2026-10-28
 

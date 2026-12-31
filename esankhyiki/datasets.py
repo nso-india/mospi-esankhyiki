@@ -14,7 +14,7 @@ VALID_DATASETS = [
     "AISHE", "ASUSE", "GENDER", "NFHS", "ENVSTATS", "RBI",
     "CPIALRL", "HCES", "TUS", "EC","UDISE", "MNRE", "ISP",
     "NSS71", "NSS71E", "NSS72", "NSS72T", "NSS73", "NSS74", "NSS75", "NSS75E", "NSS76", "NSS76C", "NSS77", "NSS78", "NSS79", "NSS80", "NSS80C",
-    "IRRIGATION", "SPPI", "OPPI", "IPPI"
+    "IRRIGATION", "SPPI", "OPPI", "IPPI", "BMW", "VAHAN", "FSI", "ROAD-ACCIDENT", "ICI", "MARIN", "CHILDREN", "PAN", "IMT", "LASI", "NHA"
 ]
 
 DATASET_SWAGGER = {
@@ -60,7 +60,19 @@ DATASET_SWAGGER = {
     "NSS74": ("swagger_user_nss74.yaml", "/api/nss-74/getNSS74Records"),
     "SPPI": ("swagger_sppi.yaml", "/api/sppi/get-records"),
     "OPPI": ("swagger_user_oppi.yaml", "/api/oppi/getOppiRecords"),
-    "IPPI": ("swagger_user_ippi.yaml", "/api/ippi/getIPPIRecords")
+    "IPPI": ("swagger_user_ippi.yaml", "/api/ippi/getIPPIRecords"),
+
+    "BMW": ("swagger_user_bmw.yaml", "/api/bmw/getRecords"),
+    "VAHAN": ("swagger_user_vahan.yaml", "/api/vahan/getVahanRecords"),
+    "FSI": ("swagger_user_fsi.yaml", "/api/fsi/getRecords"),
+    "ROAD-ACCIDENT": ("swagger_road_accident.yaml", "/api/road-accident/records"),
+    "ICI": ("swagger_user_ici.yaml", "/api/ici/getICIRecords"),
+    "MARIN": ("swagger_user_marine.yaml", "/api/marine/getMarineRecords"),
+    "CHILDREN": ("swagger_user_children.yaml", "/api/children/records"),
+    "PAN": ("swagger_user_pan.yaml", "/api/pan/getPanRecords"),
+    "IMT": ("swagger_user_imt.yaml", "/api/pc/getPCRecords"),
+    "LASI": ("swagger_user_lasi.yaml", "/api/lasi/getLasiRecords"),
+    "NHA": ("swagger_user_nha.yaml", "/api/nha/getNhaRecords")
 }
 
 # Dataset name -> API key mapping for get_data routing
@@ -104,7 +116,19 @@ DATASET_API_MAP = {
     "NSS74": "NSS74",
     "SPPI": "SPPI",
     "OPPI": "OPPI",
-    "IPPI": "IPPI"
+    "IPPI": "IPPI",
+
+    "BMW": "BMW",
+    "VAHAN": "VAHAN",
+    "FSI": "FSI",
+    "ROAD-ACCIDENT": "ROAD-ACCIDENT",
+    "ICI": "ICI",
+    "MARIN": "MARIN",
+    "CHILDREN": "CHILDREN",
+    "PAN": "PAN",
+    "IMT": "IMT",
+    "LASI": "LASI",
+    "NHA": "NHA"
 }
 
 

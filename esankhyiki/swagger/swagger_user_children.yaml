@@ -1,0 +1,659 @@
+openapi: 3.0.1
+
+info:
+  title: API for Children in India
+  description: |
+    Children in India module API. Paginated records endpoint that returns a JSON envelope with a boolean `statusCode` flag and a human-readable `msg`. This is an open API: the bearer token is optional (requests without a token are served as guest). Requests are rate-limited per IP.
+  version: 1.0.0
+
+servers:
+  - url: https://api.mospi.gov.in/
+    description: Production server
+
+tags:
+  - name: Children
+    description: Children in India
+
+paths:
+  /api/children/records:
+    get:
+      tags:
+        - Children
+      summary: Get Children Records
+      operationId: getChildrenRecords
+      description: |
+        * Required: `indicator_code`
+        * Filters (optional): year_code, state_ut_code, grade_code, analytics_matrix_code, subject_code, sector_code,
+          sub_indicator_code, gender_code, age_group_code, background_characteristic_code, religion_code,
+          caste_tribe_code, wealth_index_code, mother_age_code, mother_schooling_code, schooling_status_code,
+          diet_type_code, anaemia_status_code, health_condition_code, breastfeeding_status_code, food_type_code,
+          vaccine_code, anc_provider_code, cause_of_death_code, causes_code, education_level_code, category_code,
+          school_management_code, school_facility_code, funding_source_code, expenditure_item_code,
+          worker_type_code, crime_law_code, crime_head_code, victim_type_code, adoption_type_code
+      parameters:
+        - in: query
+          name: indicator_code
+          required: true
+          description: Enter The Indicator code (1 - 111)
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 111
+          example: 1
+        - in: query
+          name: year_code
+          required: false
+          description: "Enter The Year code (1 - 33). 1 = 2001, 2 = 2011, 4 = 2013-14, 5 = 2014-15, 6 = 2015, 7 = 2015-16, 8 = 2016, 9 = 2016-17, 10 = 2016-18, 11 = 2017, 12 = 2017-18, 13 = 2018, 14 = 2018-19, 15 = 2019, 16 = 2019-20, 17 = 2019-21, 18 = 2020, 19 = 2020-21, 20 = 2021, 21 = 2021-22, 22 = 2022, 23 = 2022-23, 24 = 2023, 25 = 2023-24, 26 = 2024, 27 = 2024-25, 28 = April-June 2025, 29 = 2026, 30 = 2031, 31 = 2036, 32 = NFHS-4 (2015-16), 33 = NFHS-5 (2019-21). Code 3 is not available. Comma-separated for multiple values"
+          schema:
+            type: string
+        - in: query
+          name: state_ut_code
+          required: false
+          description: Enter The State/UT code (1 - 39). 39 = All-India. Comma-separated for multiple values
+          schema:
+            type: string
+        - in: query
+          name: grade_code
+          required: false
+          description: Enter The Grade code (1 - 6). Comma-separated for multiple values
+          schema:
+            type: string
+        - in: query
+          name: analytics_matrix_code
+          required: false
+          description: Enter The Analytics Matrix code (1 - 3). 1 = By Gender, 2 = By Location, 3 = By School Management. Used by indicator 74 only. Comma-separated for multiple values
+          schema:
+            type: string
+        - in: query
+          name: subject_code
+          required: false
+          description: Enter The Subject code (1 - 5). 1 = Language, 2 = Mathematics, 3 = The World Around Us, 4 = Science, 5 = Social Science. Comma-separated for multiple values
+          schema:
+            type: string
+        - in: query
+          name: sector_code
+          required: false
+          description: Enter The Sector code (1 - 3). 1 = Rural, 2 = Urban, 3 = Total. Comma-separated for multiple values
+          schema:
+            type: string
+        - in: query
+          name: sub_indicator_code
+          required: false
+          description: Enter The Sub Indicator code (3 - 6, 13 - 45, 48 - 111). Codes 7 - 12, 46 and 47 are not available. Comma-separated for multiple values
+          schema:
+            type: string
+        - in: query
+          name: gender_code
+          required: false
+          description: Enter The Gender code (1 - 7). 1 = Male, 2 = Female, 3 = Transgender, 4 = Total, 5 = Person, 6 = Boys, 7 = Girls. Comma-separated for multiple values
+          schema:
+            type: string
+        - in: query
+          name: age_group_code
+          required: false
+          description: Enter The Age Group code (1 - 19, 21 - 37, 39 - 43). Codes 20 and 38 are not available. Comma-separated for multiple values
+          schema:
+            type: string
+        - in: query
+          name: background_characteristic_code
+          required: false
+          description: Enter The Background Characteristic code (1 - 10). 1 = Gender, 2 = Age, 3 = Type of diet, 4 = Mother's age, 5 = Mother's schooling, 6 = Religion, 7 = Caste/Tribe, 8 = Residence, 9 = Wealth index, 10 = Schooling status. Comma-separated for multiple values
+          schema:
+            type: string
+        - in: query
+          name: religion_code
+          required: false
+          description: Enter The Religion code (1 - 4, 7). 1 = Hindu, 2 = Muslim, 3 = Christian, 4 = Sikh, 7 = Other. Codes 5 and 6 are not available. Comma-separated for multiple values
+          schema:
+            type: string
+        - in: query
+          name: caste_tribe_code
+          required: false
+          description: Enter The Caste/Tribe code (1 - 4). 1 = Scheduled caste, 2 = Scheduled tribe, 3 = Other backward class, 4 = Other. Comma-separated for multiple values
+          schema:
+            type: string
+        - in: query
+          name: wealth_index_code
+          required: false
+          description: Enter The Wealth Index code (1 - 5). 1 = Poorest, 2 = Poor, 3 = Middle, 4 = Rich, 5 = Richest. Comma-separated for multiple values
+          schema:
+            type: string
+        - in: query
+          name: mother_age_code
+          required: false
+          description: Enter The Mother's Age code (1 - 5). 1 = < 20 years, 2 = 20-24 years, 3 = 25-29 years, 4 = 30-34 years, 5 = > 35 years. Comma-separated for multiple values
+          schema:
+            type: string
+        - in: query
+          name: mother_schooling_code
+          required: false
+          description: Enter The Mother's Schooling code (1 - 6). 1 = No schooling, 2 = <5 years complete, 3 = 5-7 years complete, 4 = 8-9 years complete, 5 = 10-11 years complete, 6 = >12 years completed. Comma-separated for multiple values
+          schema:
+            type: string
+        - in: query
+          name: schooling_status_code
+          required: false
+          description: Enter The Schooling Status code (1 - 2). 1 = Currently in school, 2 = Not in school. Comma-separated for multiple values
+          schema:
+            type: string
+        - in: query
+          name: diet_type_code
+          required: false
+          description: Enter The Diet Type code (1 - 3). 1 = Vegetarian, 2 = Vegetarian with egg, 3 = Non-vegetarian. Comma-separated for multiple values
+          schema:
+            type: string
+        - in: query
+          name: anaemia_status_code
+          required: false
+          description: "Enter The Anaemia Status code (1 - 4). 1 = Mild (10.0-10.9 g/dl), 2 = Moderate (7.0-9.9 g/dl), 3 = Severe (<7.0 g/dl), 4 = Any anaemia (<11.0 g/dl). Comma-separated for multiple values"
+          schema:
+            type: string
+        - in: query
+          name: health_condition_code
+          required: false
+          description: Enter The Health Condition code (1 - 11). Comma-separated for multiple values
+          schema:
+            type: string
+        - in: query
+          name: breastfeeding_status_code
+          required: false
+          description: Enter The Breastfeeding Status code (1 - 2). Comma-separated for multiple values
+          schema:
+            type: string
+        - in: query
+          name: food_type_code
+          required: false
+          description: Enter The Food Type code (1 - 12). Comma-separated for multiple values
+          schema:
+            type: string
+        - in: query
+          name: vaccine_code
+          required: false
+          description: Enter The Vaccine code (2 - 6). Comma-separated for multiple values
+          schema:
+            type: string
+        - in: query
+          name: anc_provider_code
+          required: false
+          description: Enter The Antenatal Care Provider code (1 - 8, 10). Code 9 is not available. Comma-separated for multiple values
+          schema:
+            type: string
+        - in: query
+          name: cause_of_death_code
+          required: false
+          description: Enter The Cause of Death code (1 - 21). Comma-separated for multiple values
+          schema:
+            type: string
+        - in: query
+          name: causes_code
+          required: false
+          description: "Indicators 102 and 103 only. Enter The Causes code. Indicator 102: 1 - 30, 90. Indicator 103: 29, 31 - 90. 90 = Total. Alias of `death_cause_code`. Ignored for every other indicator. An invalid value is reported under the original name (e.g. `Invalid death_cause_code: 31`). Comma-separated for multiple values"
+          schema:
+            type: string
+        - in: query
+          name: education_level_code
+          required: false
+          description: "Enter The Education Level code (1 - 16). For indicator 75 this is an alias of `grade_code` (1 = Grade 3, 3 = Grade 6, 5 = Grade 9); an invalid value is reported as `Invalid grade_code: <value>`. Comma-separated for multiple values"
+          schema:
+            type: string
+        - in: query
+          name: school_management_code
+          required: false
+          description: Enter The School Management code (1 - 10). Comma-separated for multiple values
+          schema:
+            type: string
+        - in: query
+          name: category_code
+          required: false
+          description: "Indicators 75, 85 and 86 only. Indicator 75: alias of `school_management_code` (1 - 4). 1 = State Govt., 2 = Govt. Aided, 3 = Private, 4 = Central Govt. Indicator 85: alias of `device_code` (1 - 4, 9 - 21). Indicator 86: alias of `device_code` (22 - 36). Ignored for every other indicator. An invalid value is reported under the original name (e.g. `Invalid school_management_code: 10`, `Invalid device_code: 5`). Comma-separated for multiple values"
+          schema:
+            type: string
+        - in: query
+          name: school_facility_code
+          required: false
+          description: Enter The School Facility code (1 - 17). Comma-separated for multiple values
+          schema:
+            type: string
+        - in: query
+          name: funding_source_code
+          required: false
+          description: Enter The Funding Source code (1 - 5). Comma-separated for multiple values
+          schema:
+            type: string
+        - in: query
+          name: expenditure_item_code
+          required: false
+          description: Enter The Expenditure Item code (1 - 6). Comma-separated for multiple values
+          schema:
+            type: string
+        - in: query
+          name: worker_type_code
+          required: false
+          description: Enter The Worker Type code (1 - 4). Comma-separated for multiple values
+          schema:
+            type: string
+        - in: query
+          name: crime_law_code
+          required: false
+          description: Enter The Crime Law code (1 - 4). 1 = IPC Crimes, 2 = SLL Crimes, 3 = Grand Total (IPC+SLL) (indicator 106 only), 4 = Total Crime against Children (indicator 92 only). Comma-separated for multiple values
+          schema:
+            type: string
+        - in: query
+          name: crime_head_code
+          required: false
+          description: Enter The Crime Head code (1 - 74). Comma-separated for multiple values
+          schema:
+            type: string
+        - in: query
+          name: victim_type_code
+          required: false
+          description: Enter The Victim Type code (1 - 2). 1 = Girl Child, 2 = Total. Comma-separated for multiple values
+          schema:
+            type: string
+        - in: query
+          name: adoption_type_code
+          required: false
+          description: Enter The Adoption Type code (1 - 3). 1 = In-Country, 2 = Inter-Country, 3 = Total. Comma-separated for multiple values
+          schema:
+            type: string
+        - in: query
+          name: limit
+          required: false
+          description: Records per page (20 - 100). Defaults to 20. Below 20 or above 100 returns 400 (above 200 is rejected by the global limit check). Ignored when viz_req=true
+          schema:
+            type: integer
+            minimum: 20
+            maximum: 100
+            default: 20
+        - in: query
+          name: page
+          required: false
+          description: Page number (1-based). Defaults to 1; an invalid value falls back to 1, a value above 999999999 returns 400 Invalid page. Ignored when viz_req=true
+          schema:
+            type: integer
+            minimum: 1
+            default: 1
+        - in: query
+          name: viz_req
+          required: false
+          description: Set to `true` to get the full filtered dataset in one response (no pagination, capped at 50,000 rows), for chart rendering
+          schema:
+            type: boolean
+            default: false
+      responses:
+        "200":
+          description: Children records returned successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  requestId:
+                    type: string
+                  data:
+                    type: array
+                    items:
+                      $ref: "#/components/schemas/ChildrenRecord"
+                  meta_data:
+                    $ref: "#/components/schemas/MetaData"
+                  msg:
+                    type: string
+                    example: Data fetched successfully
+                  statusCode:
+                    type: boolean
+                    example: true
+              examples:
+                dataFound:
+                  summary: Records found
+                  value:
+                    requestId: "272b755ecf27953fdeece6deafafb7b4058c48d2d576553e"
+                    data:
+                      - year: "2011"
+                        indicator: State-wise Child Population (0-6, 0-14, 0-18)
+                        state: Andaman & Nicobar Islands
+                        gender: Male
+                        age_group: 0-6 years
+                        value: "20770"
+                        unit: Number
+                      - year: "2011"
+                        indicator: State-wise Child Population (0-6, 0-14, 0-18)
+                        state: Andaman & Nicobar Islands
+                        gender: Male
+                        age_group: 0-14 years
+                        value: "47271"
+                        unit: Number
+                    meta_data:
+                      page: 1
+                      totalRecords: 216
+                      totalPages: 11
+                      recordPerPage: 20
+                    msg: Data fetched successfully
+                    statusCode: true
+                vizRequest:
+                  summary: viz_req=true (full set, indicator_code included)
+                  value:
+                    requestId: "272b755ecf27953fdeece6deafafb7b4058c48d2d576553e"
+                    data:
+                      - year: "2011"
+                        indicator_code: 1
+                        indicator: State-wise Child Population (0-6, 0-14, 0-18)
+                        state: Andaman & Nicobar Islands
+                        gender: Male
+                        age_group: 0-6 years
+                        value: "20770"
+                        unit: Number
+                    meta_data:
+                      page: 1
+                      totalRecords: 216
+                      totalPages: 1
+                      recordPerPage: 216
+                    msg: Data fetched successfully
+                    statusCode: true
+                noData:
+                  summary: Valid filters but no matching rows
+                  value:
+                    requestId: "272b755ecf27953fdeece6deafafb7b4058c48d2d576553e"
+                    data: []
+                    msg: No Data Found
+                    statusCode: true
+        "400":
+          description: Invalid query parameters
+          content:
+            application/json:
+              schema:
+                oneOf:
+                  - $ref: "#/components/schemas/ErrorResponse"
+                  - $ref: "#/components/schemas/LimitErrorResponse"
+              examples:
+                missingIndicator:
+                  value:
+                    requestId: "799baea38e5e787da03883595bf1267340cdba9e42fb9db8"
+                    error: "Missing required parameter: indicator_code"
+                    statusCode: false
+                invalidIndicator:
+                  value:
+                    requestId: "799baea38e5e787da03883595bf1267340cdba9e42fb9db8"
+                    error: Invalid indicator_code
+                    statusCode: false
+                invalidFilter:
+                  value:
+                    requestId: "799baea38e5e787da03883595bf1267340cdba9e42fb9db8"
+                    error: "Invalid year_code: 31"
+                    statusCode: false
+                invalidPage:
+                  value:
+                    requestId: "799baea38e5e787da03883595bf1267340cdba9e42fb9db8"
+                    error: Invalid page
+                    statusCode: false
+                minLimit:
+                  value:
+                    requestId: "799baea38e5e787da03883595bf1267340cdba9e42fb9db8"
+                    error: Minimum limit is 20
+                    statusCode: false
+                maxLimit:
+                  value:
+                    requestId: "799baea38e5e787da03883595bf1267340cdba9e42fb9db8"
+                    error: Maximum limit is 100
+                    statusCode: false
+                limitAbove200:
+                  summary: limit > 200 (global middleware, different body shape)
+                  value:
+                    success: false
+                    message: Limit cannot be greater than 200
+        "401":
+          description: |
+            A token was sent but is invalid, expired, revoked or belongs to an inactive user. Omit the Authorization header to call the API as guest.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UnauthorizedResponse"
+              examples:
+                invalidToken:
+                  value:
+                    requestId: b9c9ead062d6969d8bd4ce4f4dd72f0e03bf407b1a88f249
+                    msg: Invalid token
+                    statusCode: false
+                expiredToken:
+                  value:
+                    requestId: b9c9ead062d6969d8bd4ce4f4dd72f0e03bf407b1a88f249
+                    msg: Token expired. Please login again.
+                    statusCode: false
+                revokedToken:
+                  value:
+                    requestId: b9c9ead062d6969d8bd4ce4f4dd72f0e03bf407b1a88f249
+                    msg: Token revoked. Please login again.
+                    statusCode: false
+        "429":
+          description: Too many requests from the same IP (rate limit). Retry after `retryAfter` seconds.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/RateLimitResponse"
+              example:
+                msg: Too many requests. Please try again after 1 minute.
+                statusCode: false
+                retryAfter: 60
+        "500":
+          description: Internal server error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+              example:
+                requestId: "799baea38e5e787da03883595bf1267340cdba9e42fb9db8"
+                error: Internal server error
+                statusCode: false
+      security:
+        - {}
+        - bearerAuth: []
+
+components:
+  securitySchemes:
+    bearerAuth:
+      type: apiKey
+      in: header
+      name: Authorization
+      description: Optional bearer token. Requests without a token are served as guest.
+
+  schemas:
+    MetaData:
+      type: object
+      description: |
+        Pagination details. With `viz_req=true` the full set is returned in one page, so `page` and `totalPages` are 1 and `recordPerPage` equals the number of rows returned.
+      properties:
+        page:
+          type: integer
+          example: 1
+        totalRecords:
+          type: integer
+          example: 216
+        totalPages:
+          type: integer
+          example: 11
+        recordPerPage:
+          type: integer
+          example: 20
+
+    ChildrenRecord:
+      type: object
+      description: |
+        A data row. Dimension columns vary by indicator; a column is present only when it has a value somewhere in the filtered result. The column set is the same on every page of a request. For block indicators (see the endpoint description) a row has null in the columns of the other blocks (e.g. indicator 16: a sector row has `gender: null`).
+      properties:
+        year:
+          type: string
+          example: "2011"
+        indicator_code:
+          type: integer
+          description: Returned only when `viz_req=true`
+          example: 1
+        indicator:
+          type: string
+          example: State-wise Child Population (0-6, 0-14, 0-18)
+        state:
+          type: string
+          example: Andaman & Nicobar Islands
+        sub_indicator:
+          type: string
+          example: Cases Registered under Prohibition of Child Marriage Act
+        grade:
+          type: string
+          example: Grade 3
+        analytics_matrix:
+          type: string
+          example: By Gender
+        subject:
+          type: string
+          example: Mathematics
+        sector:
+          type: string
+          example: Rural
+        gender:
+          type: string
+          example: Male
+        age_group:
+          type: string
+          example: 0-6 years
+        background_characteristic:
+          type: string
+          example: Religion
+        religion:
+          type: string
+          example: Hindu
+        caste_tribe:
+          type: string
+          example: Scheduled caste
+        wealth_index:
+          type: string
+          example: Poorest
+        mother_age:
+          type: string
+          example: < 20 years
+        mother_schooling:
+          type: string
+          example: No schooling
+        schooling_status:
+          type: string
+          example: Currently in school
+        diet_type:
+          type: string
+          example: Vegetarian
+        anaemia_status:
+          type: string
+          example: Mild (10.0-10.9 g/dl)
+        health_condition:
+          type: string
+          example: Iron deficiency
+        breastfeeding_status:
+          type: string
+          example: Breastfeeding children
+        food_type:
+          type: string
+          example: Infant formula
+        vaccine:
+          type: string
+          example: BCG
+        anc_provider:
+          type: string
+          example: Doctor
+        cause_of_death:
+          type: string
+          example: Pneumonia
+        causes:
+          type: string
+          description: Indicators 102 and 103 only (death_cause renamed)
+          example: Bankruptcy or Indebtedness
+        education_level:
+          type: string
+          example: Foundational (Pre-Primary to Class II)
+        school_management:
+          type: string
+          example: State Govt.
+        category:
+          type: string
+          description: Indicator 75 (school_management renamed) and indicators 85, 86 (device renamed)
+          example: State Govt.
+        school_facility:
+          type: string
+          example: Playground
+        funding_source:
+          type: string
+          example: Scholarship from Government
+        expenditure_item:
+          type: string
+          example: Course Fee
+        worker_type:
+          type: string
+          example: Main Workers
+        crime_law:
+          type: string
+          example: IPC Crimes
+        crime_head:
+          type: string
+          example: Murder
+        victim_type:
+          type: string
+          example: Girl Child
+        adoption_type:
+          type: string
+          example: In-Country
+        value:
+          type: string
+          nullable: true
+          example: "20770"
+          description: Numeric value returned as a string. Always present (null when the value is missing)
+        unit:
+          type: string
+          nullable: true
+          example: Number
+      additionalProperties: true
+
+    ErrorResponse:
+      type: object
+      properties:
+        requestId:
+          type: string
+          example: aefd206b718022245b51e8ef6ccf960f3b51bc59ff1d1527
+        error:
+          type: string
+          example: "Missing required parameter: indicator_code"
+        statusCode:
+          type: boolean
+          example: false
+
+    LimitErrorResponse:
+      type: object
+      description: Returned by the global limit check when `limit` is greater than 200
+      properties:
+        success:
+          type: boolean
+          example: false
+        message:
+          type: string
+          example: Limit cannot be greater than 200
+
+    RateLimitResponse:
+      type: object
+      properties:
+        msg:
+          type: string
+          example: Too many requests. Please try again after 1 minute.
+        statusCode:
+          type: boolean
+          example: false
+        retryAfter:
+          type: integer
+          description: Seconds to wait before retrying
+          example: 60
+
+    UnauthorizedResponse:
+      type: object
+      properties:
+        requestId:
+          type: string
+          example: aefd206b718022245b51e8ef6ccf960f3b51bc59ff1d1527
+        msg:
+          type: string
+          example: Invalid token
+        statusCode:
+          type: boolean
+          example: false

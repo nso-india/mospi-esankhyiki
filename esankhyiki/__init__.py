@@ -120,6 +120,7 @@ def get_indicators(
     dataset: str,
     format: str = "dict",
     account_code: int = 1,
+    geography_code: int | None = None,  # NEW: NHA geography_code (1 or 2)
 ):
     """
     Returns available indicators for a given dataset.
@@ -133,7 +134,8 @@ def get_indicators(
             ASUSE, GENDER, NFHS, ENVSTATS, RBI, NSS73, NSS75, NSS75E,
             NSS76, NSS76C, NSS77, NSS78, CPIALRL, HCES, TUS, EC, NSS79,
             NSS80, NSS80C, UDISE, MNRE, ISP, IRRIGATION, NSS71, NSS71E,
-            NSS72, NSS72T, NSS74, SPPI, OPPI, IPPI).
+            NSS72, NSS72T, NSS74, SPPI, OPPI, IPPI, BMW, VAHAN, FSI,
+            ROAD-ACCIDENT, ICI, MARIN, CHILDREN, PAN, IMT, LASI, NHA).
 
         format:
             Output format - "dict" (default), "df"/"dataframe", or "csv".
@@ -141,6 +143,10 @@ def get_indicators(
         account_code:
             NAS account code. Supported values are 1 or 2.
             This parameter is used only for the NAS dataset.
+
+        geography_code:  # NEW: docstring entry for NHA parameter
+            NHA geography code. Supported values are 1 or 2.  # NEW
+            Required for the NHA dataset.  # NEW
 
     Returns:
         dict, pandas DataFrame, or CSV string.
@@ -188,6 +194,18 @@ def get_indicators(
         "SPPI": _client.get_sppi_indicators,
         "OPPI": _client.get_oppi_indicators,
         "IPPI": _client.get_ippi_indicators,
+
+        "BMW": _client.get_bmw_indicators,
+        "VAHAN": _client.get_vahan_indicators,
+        "FSI": _client.get_fsi_indicators,
+        "ROAD-ACCIDENT": _client.get_road_accident_indicators,
+        "ICI": _client.get_ici_indicators,
+        "MARIN": _client.get_marine_indicators,
+        "CHILDREN": _client.get_children_indicators,
+        "PAN": _client.get_pan_indicators,
+        "IMT": _client.get_imt_indicators,
+        "LASI": _client.get_lasi_indicators,
+        "NHA": _client.get_nha_indicators,
     }
 
     indicator_method = indicator_methods.get(dataset)
@@ -202,12 +220,21 @@ def get_indicators(
     # NAS requires account_code
     if dataset == "NAS":
         result = indicator_method(account_code=account_code)
+    elif dataset == "NHA":  # NEW: NHA requires geography_code (1 or 2)
+        if geography_code not in (1, 2):  # NEW: validate before calling API
+            raise ValueError(  # NEW
+                "geography_code (1 or 2) is required for NHA."  # NEW
+            )  # NEW
+        result = indicator_method(geography_code=geography_code)  # NEW
     else:
         result = indicator_method()
 
     result = enrich_indicators(result, dataset)
 
     return format_response(result, format)
+
+
+
 
 # =========================================================================
 # Step 3: get_metadata
@@ -228,6 +255,9 @@ def get_metadata(
     year_type_code=None,
     sppi_code=None,
     industry_group_code=None,
+    principal_commodity_code=None,
+    industry_code=None,
+    state_code=None,
     format: str = "dict",
 ):
     """
@@ -247,6 +277,7 @@ def get_metadata(
         account_code: For NAS (1 or 2).
         use_of_energy_balance_code: For ENERGY (1=Supply, 2=Consumption).
         sub_indicator_code: For RBI (alternative to indicator_code).
+        principal_commodity_code: For IMT (principal commodity code).
         format: Output format -"dict" (default), "df"/"dataframe", or "csv".
 
     Returns:
@@ -277,6 +308,9 @@ def get_metadata(
         "year_type_code": year_type_code,
         "sppi_code": sppi_code,
         "industry_group_code": industry_group_code,
+        "principal_commodity_code": principal_commodity_code,
+        "industry_code": industry_code,
+        "state_code": state_code,
     }
     _required = get_required_metadata_params(dataset)
     _missing = [p for p in _required if _param_values.get(p) is None]
@@ -506,11 +540,62 @@ def get_metadata(
         elif dataset == "IPPI":
             result = _client.get_ippi_filters()
             result = _check_empty_metadata(result, dataset)
-            
-        # elif dataset == "IPPI":
-        #     result = _client.get_ippi_filters(industry_group_code=industry_group_code)
-        #     result["api_params"] = get_swagger_param_definitions("IPPI")
-        #     result = _check_empty_metadata(result, dataset, industry_group_code=industry_group_code)
+
+    
+        elif dataset == "BMW":
+            result = _client.get_bmw_filters(indicator_code=indicator_code)
+            result["api_params"] = get_swagger_param_definitions("BMW")
+            result = _check_empty_metadata(result, dataset, indicator_code=indicator_code)
+
+        elif dataset == "VAHAN":
+            result = _client.get_vahan_filters(state_code=state_code)
+            result["api_params"] = get_swagger_param_definitions("VAHAN")
+            result = _check_empty_metadata(result, dataset, state_code=state_code)
+
+        elif dataset == "FSI":
+            result = _client.get_fsi_filters(indicator_code=indicator_code)
+            result["api_params"] = get_swagger_param_definitions("FSI")
+            result = _check_empty_metadata(result, dataset, indicator_code=indicator_code)
+
+        elif dataset == "ROAD-ACCIDENT":
+            result = _client.get_road_accident_filters(indicator_code=indicator_code)
+            result["api_params"] = get_swagger_param_definitions("ROAD-ACCIDENT")
+            result = _check_empty_metadata(result, dataset, indicator_code=indicator_code)
+
+        elif dataset == "ICI":
+            result = _client.get_ici_filters(industry_code=industry_code)
+            result["api_params"] = get_swagger_param_definitions("ICI")
+            result = _check_empty_metadata(result, dataset, industry_code=industry_code)
+
+        elif dataset == "MARIN":
+            result = _client.get_marine_filters(indicator_code=indicator_code)
+            result["api_params"] = get_swagger_param_definitions("MARIN")
+            result = _check_empty_metadata(result, dataset, indicator_code=indicator_code)
+
+        elif dataset == "CHILDREN":
+            result = _client.get_children_filters(indicator_code=indicator_code)
+            result["api_params"] = get_swagger_param_definitions("CHILDREN")
+            result = _check_empty_metadata(result, dataset, indicator_code=indicator_code)
+
+        elif dataset == "PAN":
+            result = _client.get_pan_filters(indicator_code=indicator_code)
+            result["api_params"] = get_swagger_param_definitions("PAN")
+            result = _check_empty_metadata(result, dataset, indicator_code=indicator_code)
+
+        elif dataset == "IMT":
+            result = _client.get_imt_filters(principal_commodity_code=principal_commodity_code)
+            result["api_params"] = get_swagger_param_definitions("IMT")
+            result = _check_empty_metadata(result, dataset, principal_commodity_code=principal_commodity_code)
+
+        elif dataset == "LASI":
+            result = _client.get_lasi_filters(indicator_code=indicator_code)
+            result["api_params"] = get_swagger_param_definitions("LASI")
+            result = _check_empty_metadata(result, dataset, indicator_code=indicator_code)
+
+        elif dataset == "NHA":
+            result = _client.get_nha_filters(indicator_code=indicator_code)
+            result["api_params"] = get_swagger_param_definitions("NHA")
+            result = _check_empty_metadata(result, dataset, indicator_code=indicator_code)
 
         else:
             raise InvalidDatasetError(dataset, VALID_DATASETS)
@@ -595,9 +680,15 @@ def get_data(dataset: str, filters: Dict[str, Any], format: str = "dict"):
     transformed_filters = transform_filters(filters)
 
     # Auto-inject Format=JSON only for endpoints that declare it in their spec.
-    # ISP always returns JSON and does not accept a Format query parameter.
+    # Some endpoints (e.g. ISP, NHA, LASI) return 500s when Format=JSON is appended.
+    DATASETS_SKIP_FORMAT_PARAM = {"ISP", "NHA", "LASI", "PAN", "MARIN"}  # NEW
+
     swagger_params = get_swagger_param_definitions(dataset)
-    if "Format" not in transformed_filters and any(p["name"] == "Format" for p in swagger_params):
+    if (
+        dataset not in DATASETS_SKIP_FORMAT_PARAM  # NEW
+        and "Format" not in transformed_filters
+        and any(p["name"] == "Format" for p in swagger_params)
+    ):
         transformed_filters["Format"] = "JSON"
 
     # RBI: accept indicator_code but map to sub_indicator_code
@@ -613,5 +704,10 @@ def get_data(dataset: str, filters: Dict[str, Any], format: str = "dict"):
             valid_params=validation.get("valid_params"),
         )
 
-    result = _client.get_data(api_dataset, transformed_filters)
+    # NHA: geography_code is only for indicator listing; strip before calling getNhaRecords
+    request_filters = dict(transformed_filters)  # NEW
+    if dataset == "NHA":  # NEW
+        request_filters.pop("geography_code", None)  # NEW
+
+    result = _client.get_data(api_dataset, request_filters)  # NEW
     return format_response(result, format)
